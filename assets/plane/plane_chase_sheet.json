@@ -1,0 +1,28 @@
+{
+ "cell": [
+  32,
+  29
+ ],
+ "anchor": [
+  16,
+  12
+ ],
+ "slice_px": 32,
+ "layers": 24,
+ "model_scale_K": 1.0,
+ "columns_roll_deg": [
+  -35,
+  -28,
+  -21,
+  -14,
+  -7,
+  0,
+  7,
+  14,
+  21,
+  28,
+  35
+ ],
+ "rows": "row = flame_frame*3 + pitch_index ; pitch_index 0/1/2 = -15/0/+15 deg (nose up = +)",
+ "note": "anchor = plane pivot (centre of mass); put it on the plane screen position. roll>0 = banking right."
+}

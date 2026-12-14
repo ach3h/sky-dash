@@ -1,0 +1,9 @@
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+# 美术工作区（飞行-美术），只提交游戏截图
+previews/*
+!previews/gameplay_01.png
+!previews/gameplay_02.png

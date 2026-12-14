@@ -1,0 +1,10 @@
+{
+  "name": "sky-dash",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tools/test_gen.mjs && node tools/test_api.mjs",
+    "dev": "STATIC_DIR=. DB=/tmp/skydash-dev.db PORT=8791 node server/index.mjs"
+  }
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2E7FD8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Sky Dash · 天空冲刺</title>
+<meta name="description" content="追尾视角的像素 Sprite-Stacking 无尽飞行：穿过一面面墙上的缺口，冲上排行榜。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%232E7FD8%22/%3E%3Cpath d=%22M2 9h12L8 4z%22 fill=%22%23D63A3A%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Sky Dash 游戏画面"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="panel lv"><span id="hud-lv">LV.1</span><div class="lvbar" id="hud-lvbar"></div></div>
+      <div class="pu-row">
+        <div class="panel pu" id="hud-shield" title="护盾"><i class="ico-shield"></i></div>
+        <div class="panel pu" id="hud-shrink" title="缩小"><i class="ico-shrink"></i><b class="bar"><s id="hud-shrinkbar"></s></b></div>
+      </div>
+    </div>
+    <div class="panel score" id="hud-score">0</div>
+    <button class="panel pausebtn" id="btn-pause" aria-label="暂停">❚❚</button>
+  </div>
+
+  <div id="joy" class="hidden"><div class="knob"></div></div>
+  <div id="banner" class="hidden"></div>
+  <div id="countdown" class="hidden"></div>
+  <div id="flash"></div>
+
+  <section id="scr-title" class="screen">
+    <div class="logo"><span>SKY</span><span>DASH</span></div>
+    <p class="sub">天空冲刺 · 穿过墙上的缺口</p>
+    <div class="btns">
+      <button class="btn primary" id="btn-start">开始游戏</button>
+      <button class="btn" id="btn-board-title">排行榜</button>
+    </div>
+    <p class="help" id="help-text"></p>
+    <div class="corner">
+      <button class="iconbtn" id="btn-mute" aria-label="声音">🔊</button>
+      <button class="iconbtn" id="btn-tune-title" aria-label="调参">⚙</button>
+    </div>
+    <p class="ver" id="ver"></p>
+  </section>
+
+  <section id="scr-pause" class="screen hidden">
+    <h2>暂停</h2>
+    <div class="btns">
+      <button class="btn primary" id="btn-resume">继续</button>
+      <button class="btn" id="btn-restart-pause">重新开始</button>
+      <button class="btn" id="btn-tune-pause">调参面板</button>
+      <button class="btn" id="btn-home">返回标题</button>
+    </div>
+  </section>
+
+  <section id="scr-result" class="screen hidden">
+    <div class="card">
+      <h2>本局结束</h2>
+      <div class="newrec hidden" id="res-new">新纪录！</div>
+      <div class="bigscore" id="res-score">0</div>
+      <div class="stats">
+        <div><span>最高分</span><b id="res-best">0</b></div>
+        <div><span>到达档位</span><b id="res-lv">LV.1</b></div>
+        <div><span>用时</span><b id="res-time">0s</b></div>
+      </div>
+      <form class="namerow" id="res-form" autocomplete="off">
+        <input id="res-name" maxlength="12" placeholder="昵称（1–12 字）" enterkeyhint="send">
+        <button class="btn small" id="btn-upload" type="submit">上传</button>
+      </form>
+      <div class="status" id="res-status"></div>
+      <div class="btns row">
+        <button class="btn primary" id="btn-again">再来一局</button>
+        <button class="btn" id="btn-board-res">排行榜</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="scr-board" class="screen hidden">
+    <div class="card board">
+      <div class="tabs">
+        <button class="tab active" data-tab="local">本地</button>
+        <button class="tab" data-tab="online">在线</button>
+      </div>
+      <div class="list" id="board-list"></div>
+      <div class="btns row">
+        <button class="btn primary" id="btn-again-board">再来一局</button>
+        <button class="btn" id="btn-board-back">返回</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="tune" class="hidden">
+    <div class="tune-head"><b>调参面板</b><span id="tune-note"></span><button class="iconbtn" id="tune-close">✕</button></div>
+    <div class="tune-body" id="tune-body"></div>
+    <div class="tune-foot"><button class="btn small" id="tune-reset">恢复默认</button><button class="btn small" id="tune-copy">复制 JSON</button></div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Sky Dash 在线排行榜（systemd）。安装见 README「部署」；DB 在 /var/lib/skydash/skydash.db
+[Unit]
+Description=skydash-api (Sky Dash 在线排行榜, HTTP 127.0.0.1:8791)
+After=network.target
+
+[Service]
+Type=simple
+User=skydash
+Group=skydash
+WorkingDirectory=/opt/skydash-api/server
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=8791
+Environment=DB=/var/lib/skydash/skydash.db
+Environment=NODE_NO_WARNINGS=1
+ExecStart=/usr/bin/node /opt/skydash-api/server/index.mjs
+Restart=always
+RestartSec=2
+MemoryMax=150M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/skydash
+
+[Install]
+WantedBy=multi-user.target
